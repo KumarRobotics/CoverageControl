@@ -1,18 +1,20 @@
 #!/usr/bin/env bash
 print_usage() {
-	printf "bash %s [-h|--help] [-d|--directory <workspace directory>] [-p|--python] [--with-cuda] [--with-deps] [-g|--global] [-c|--clean] [-t|--torch]\n" "$0"
+	printf "bash %s [-h|--help] [-d|--directory <workspace directory>] [-p|--python] [--with-cuda] [--without-cuda] [--with-deps] [-g|--global] [-c|--clean] [-t|--torch]\n" "$0"
 	printf "Options:\n"
 	printf "  -h, --help                             : Prints this help message\n"
 	printf "  -d, --directory <workspace directory>  : Builds and installs the package in the specified directory\n"
 	printf "  -p, --python                           : Installs the python bindings\n"
 	printf "  --with-cuda                            : Builds the package with CUDA support\n"
+	printf "  --without-cuda                         : Builds the package without CUDA support\n"
+	printf "                                           (default: CUDA is used if a CUDA compiler is found)\n"
 	printf "  --with-deps                            : Installs the dependencies\n"
 	printf "  -g, --global                           : Installs the package globally. Needs sudo permissions\n"
 }
 
 ORIG_INPUT_PARAMS="$@"
 
-params="$(getopt -o d:hctpg -l directory:,help,clean,torch,python,global,with-cuda,with-deps,pip-path: --name "$(basename "$0")" -- "$@")"
+params="$(getopt -o d:hctpg -l directory:,help,clean,torch,python,global,with-cuda,without-cuda,with-deps,pip-path: --name "$(basename "$0")" -- "$@")"
 
 if [ $? -ne 0 ]
 then
@@ -35,6 +37,7 @@ while true; do
 		-d|--directory) WS_DIR+=("${2}");shift 2;;
 		-g|--global) GLOBAL=true;shift;;
 		--with-cuda) WITH_CUDA=ON;shift;;
+		--without-cuda) WITH_CUDA=OFF;shift;;
 		--with-deps) WITH_DEPS=true;shift;;
 		--pip-path) PIP_PATH+=("${2}");shift 2;;
 		--) shift;break;;

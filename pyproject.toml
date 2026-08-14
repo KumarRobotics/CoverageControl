@@ -1,5 +1,5 @@
 [build-system]
-requires = [ "scikit-build-core"]
+requires = [ "scikit-build-core", "setuptools_scm"]
 build-backend = "scikit_build_core.build"
 
 [project]
@@ -45,10 +45,9 @@ minimum-version = "0.10"
 cmake.version = ">=3.28"
 metadata.version.provider = "scikit_build_core.metadata.setuptools_scm"
 sdist.cmake = true
+# pybind11 is not vendored into the sdist: third_party/ is gitignored and the
+# top-level CMakeLists falls back to FetchContent whenever it is absent.
 sdist.include = [
-  "pybind11/third_party/tools",
-  "pybind11/third_party/include",
-  "pybind11/third_party/CMakeLists.txt",
 	"python/coverage_control/_version.py",
 ]
 

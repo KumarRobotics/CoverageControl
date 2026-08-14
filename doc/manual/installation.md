@@ -172,6 +172,10 @@ Option | Description
 --- | ---
 `-d <dir>` | The workspace directory
 `--with-cuda` | Build with CUDA support
+`--without-cuda` | Build without CUDA support
+
+By default CUDA is used if a CUDA compiler is found, and silently skipped if not.
+`--without-cuda` forces a CPU-only build even on a machine that has CUDA.
 
 
 \warning Ubuntu 22.04 (Jammy) has CGAL 5.4 (libcgal-dev) in the official repositories, which has bugs and is not compatible with the library. The package requires `CGAL 6.2`, which is automatically installed from the official CGAL repository through `CMake`.

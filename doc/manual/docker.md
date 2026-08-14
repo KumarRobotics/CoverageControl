@@ -74,6 +74,7 @@ Option | Description
 `-p` | Build and install `python` bindings and `CoverageControlTorch` package
 `-g` | Installs globally (builds inside the workspace directory if `-d` is specified)
 `--with-cuda` | Build with CUDA support
+`--without-cuda` | Build without CUDA support (default: CUDA is used if a CUDA compiler is found)
 `--with-deps` | Install dependencies (Not required if using the docker image)
 
 **Testing:**

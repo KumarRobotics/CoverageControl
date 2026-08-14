@@ -17,7 +17,7 @@ endif()
 include(FetchContent)
 
 find_package(Python COMPONENTS Interpreter Development)
-if(NOT ${SKBUILD_STATE} STREQUAL "sdist"
+if(NOT "${SKBUILD_STATE}" STREQUAL "sdist"
 		AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/third_party/pybind11/CMakeLists.txt")
 	message(STATUS "Using integrated pybind11")
 	add_subdirectory(third_party/pybind11)

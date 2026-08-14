@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 ORIG_INPUT_PARAMS="$@"
-params="$(getopt -o d:hctpg -l directory:,help,clean,torch,python,global,with-cuda,with-deps --name "$(basename "$0")" -- "$@")"
+params="$(getopt -o d:hctpg -l directory:,help,clean,torch,python,global,with-cuda,without-cuda,with-deps --name "$(basename "$0")" -- "$@")"
 
 if [ $? -ne 0 ]
 then
@@ -8,12 +8,14 @@ then
 fi
 
 print_usage() {
-	printf "bash $0 [-h|--help] [-d|--directory <workspace directory>] [-p|--python] [--with-cuda] [--with-deps] [-g|--global] [-c|--clean] [-t|--torch]\n"
+	printf "bash $0 [-h|--help] [-d|--directory <workspace directory>] [-p|--python] [--with-cuda] [--without-cuda] [--with-deps] [-g|--global] [-c|--clean] [-t|--torch]\n"
 	printf "Options:\n"
 	printf "  -h, --help                             : Prints this help message\n"
 	printf "  -d, --directory <workspace directory>  : Builds and installs the package in the specified directory\n"
 	printf "  -p, --python                           : Installs the python bindings\n"
 	printf "  --with-cuda                            : Builds the package with CUDA support\n"
+	printf "  --without-cuda                         : Builds the package without CUDA support\n"
+	printf "                                           (default: CUDA is used if a CUDA compiler is found)\n"
 	printf "  --with-deps                            : Installs the dependencies\n"
 	printf "  -g, --global                           : Installs the package globally. Needs sudo permissions\n"
 }
@@ -36,6 +38,7 @@ while true; do
 		-d|--directory) WS_DIR+=("${2}");shift 2;;
 		-g|--global) GLOBAL=true;shift;;
 		--with-cuda) WITH_CUDA=ON;shift;;
+		--without-cuda) WITH_CUDA=OFF;shift;;
 		--with-deps) WITH_DEPS=true;shift;;
 		--) shift;break;;
 		*) print_usage
@@ -60,11 +63,12 @@ else
 fi
 
 # Check WITH_CUDA
-if [[ ${WITH_CUDA} == "ON" ]]
+# Unset means auto: COVERAGECONTROL_WITH_CUDA defaults to ON in every sub-build
+# and degrades to OFF when no CUDA compiler is found. --with-cuda/--without-cuda
+# pin it, the latter being the only way to get a CPU-only build on a CUDA host.
+if [[ ${WITH_CUDA} ]]
 then
-	CMAKE_END_FLAGS="${CMAKE_END_FLAGS} -DWITH_CUDA=ON"
-else
-	CMAKE_END_FLAGS="${CMAKE_END_FLAGS}"
+	CMAKE_END_FLAGS="${CMAKE_END_FLAGS} -DCOVERAGECONTROL_WITH_CUDA=${WITH_CUDA}"
 fi
 
 if [[ ${WITH_TORCH} == "ON" ]]
