@@ -61,9 +61,15 @@ The library is already built and installed in the container.
 However, if you want to build it again, you can do so using the following commands.
 
 The primary setup script is `setup.sh` located in the root of the repository.
+It builds and installs the C++ library, its headers and its CMake package files.
 ```bash
 cd ${CoverageControl_ws}/src/CoverageControl
-bash setup.sh -p --with-cuda -d ${CoverageControl_ws}
+bash setup.sh --with-cuda -d ${CoverageControl_ws}
+```
+
+The `python` package is installed separately from the same repository root:
+```bash
+pip install .
 ```
 
 There are multiple options for building the library.
@@ -71,7 +77,7 @@ There are multiple options for building the library.
 Option | Description
 --- | ---
 `-d [dir]` | The workspace directory
-`-p` | Build and install `python` bindings and `CoverageControlTorch` package
+`-t` | Also build the `CoverageControlTorch` library
 `-g` | Installs globally (builds inside the workspace directory if `-d` is specified)
 `--with-cuda` | Build with CUDA support
 `--without-cuda` | Build without CUDA support (default: CUDA is used if a CUDA compiler is found)

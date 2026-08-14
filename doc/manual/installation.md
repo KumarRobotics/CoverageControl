@@ -156,9 +156,15 @@ git clone https://github.com/KumarRobotics/CoverageControl.git \
 ```
 
 The primary setup script is `setup.sh` located in the root of the repository.
+It builds and installs the C++ library, its headers and its CMake package files.
 ```bash
 cd ${CoverageControl_ws}/src/CoverageControl
 bash setup.sh --with-deps -d ${CoverageControl_ws}
+```
+
+The `python` package is installed separately from the same repository root:
+```bash
+pip install .
 ```
 
 Testing the installation:
@@ -171,8 +177,11 @@ There are multiple options for building the library.
 Option | Description
 --- | ---
 `-d <dir>` | The workspace directory
+`-t` | Also build the `CoverageControlTorch` library
+`-g` | Installs globally (builds inside the workspace directory if `-d` is specified)
 `--with-cuda` | Build with CUDA support
 `--without-cuda` | Build without CUDA support
+`--with-deps` | Install dependencies
 
 By default CUDA is used if a CUDA compiler is found, and silently skipped if not.
 `--without-cuda` forces a CPU-only build even on a machine that has CUDA.
