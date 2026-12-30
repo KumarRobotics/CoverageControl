@@ -30,9 +30,18 @@ dependencies = ["numpy", "pyyaml",
 ]
 
 [project.optional-dependencies]
-nn = ["torch >=2.5", "torchvision>=0.20", "torch_geometric >=2.6"]
+# torch 2.16 removed TorchScript (torch.jit.script/load), which torch_geometric
+# 2.8.1 calls at import and io_utils.load_tensor needs for C++-saved tensors.
+# torch >=2.15 has no Python 3.10 wheels, so 3.10 keeps the older floors.
+nn = [
+	"torch >=2.15,<2.16; python_version >= '3.11'",
+	"torch >=2.5; python_version < '3.11'",
+	"torchvision >=0.29; python_version >= '3.11'",
+	"torchvision >=0.20; python_version < '3.11'",
+	"torch_geometric >=2.8",
+]
 core_test = ["pytest >=6"]
-test = ["pytest >=6", "torch >=2.5", "torchvision"]
+test = ["pytest >=6", "coverage_control[nn]"]
 
 [project.urls]
 Homepage = "https://github.com/KumarRobotics/CoverageControl"

@@ -170,7 +170,7 @@ MPFR_VERSION="4.2.1"
 MPFR_TAR_NAME="mpfr-${MPFR_VERSION}"
 EIGEN_VERSION="5.0.1"
 EIGEN_TAR_NAME="eigen-${EIGEN_VERSION}"
-CGAL_VERSION="6.2"
+CGAL_VERSION="6.2.1"
 CGAL_TAR_NAME="CGAL-${CGAL_VERSION}"
 OPENCV_VERSION="4.8.0"
 
@@ -242,9 +242,9 @@ InstallCGAL() {
 
 InstallPybind11() {
   info_message "Setting up Pybind11"
-  wget -q --tries=4 "https://github.com/pybind/pybind11/archive/refs/tags/v3.0.4.tar.gz" -P "${MAIN_DIR}/src" || error_exit "Failed to download Pybind11"
-  tar -xf "${MAIN_DIR}/src/v3.0.4.tar.gz" -C "${MAIN_DIR}/src"
-  cmake -S "${MAIN_DIR}/src/pybind11-3.0.4" -B "${BUILD_DIR}/pybind11" -DPYBIND11_TEST=OFF ${CMAKE_END_FLAGS}
+  wget -q --tries=4 "https://github.com/pybind/pybind11/archive/refs/tags/v3.1.0.tar.gz" -P "${MAIN_DIR}/src" || error_exit "Failed to download Pybind11"
+  tar -xf "${MAIN_DIR}/src/v3.1.0.tar.gz" -C "${MAIN_DIR}/src"
+  cmake -S "${MAIN_DIR}/src/pybind11-3.1.0" -B "${BUILD_DIR}/pybind11" -DPYBIND11_TEST=OFF ${CMAKE_END_FLAGS}
   cmake --build "${BUILD_DIR}/pybind11" -j"$(nproc)"
   cmake --install "${BUILD_DIR}/pybind11" || error_exit "Pybind11 install failed"
   info_message "Pybind11 install succeeded"

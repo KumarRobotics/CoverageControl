@@ -18,6 +18,12 @@ pip install torch torchvision torch-geometric
 
 \note PyTorch and PyTorch Geometric have CPU and CUDA-specific versions. The command installs the default version (latest CUDA).
 
+If the repository is cloned, the following files select the wheel index explicitly:
+```bash
+pip install -r utils/setup/requirements.txt      # CUDA wheels
+pip install -r utils/setup/requirements_cpu.txt  # CPU-only wheels
+```
+
 We need the following optional packages for visualization and video generation:
 - `gnuplot` or `gnuplot-nox` (for visualizing environment)
 - `ffmpeg` (for generating videos)

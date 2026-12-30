@@ -109,12 +109,12 @@ FetchContent_MakeAvailable(Eigen3)
 #### CGAL dependency ####
 ###########################
 FetchContent_Declare(CGAL
-  URL https://github.com/CGAL/cgal/releases/download/v6.2/CGAL-6.2.tar.xz
-  URL_HASH SHA256=fbc32816745e871a5cbdeb6245317e9dbf10ae1a957b0ab1edb00b4fde00ba8d
+  URL https://github.com/CGAL/cgal/releases/download/v6.2.1/CGAL-6.2.1.tar.xz
+  URL_HASH SHA256=b6be77c60765a8456335de991eeaf6ffec55256984e4a9ecc6a97c37bbfe85bf
   # CGAL's release build system only works as the top-level project, so the
   # non-existent SOURCE_SUBDIR makes this a download-only dependency.
   SOURCE_SUBDIR use-find-package-instead
-  FIND_PACKAGE_ARGS 6.2 EXACT
+  FIND_PACKAGE_ARGS 6.2.1 EXACT
 )
 FetchContent_MakeAvailable(CGAL)
 if(NOT CGAL_FOUND)

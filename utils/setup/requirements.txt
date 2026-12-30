@@ -1,16 +1,15 @@
-wheel
-numpy
-pyyaml
-
-opencv-python
---find-links https://download.pytorch.org/whl/cu124
-torch==2.5.1
-torchvision==0.20.1
---find-links https://data.pyg.org/whl/torch-2.5.0+cu124.html
-pyg_lib
-torch_scatter
-torch_sparse
-torch_cluster
-torch_spline_conv
-torch_geometric
-torch-geometric-temporal
+# Torch stack with CUDA-enabled wheels:
+#   pip install -r utils/setup/requirements.txt
+#
+# This file exists because a pip extra cannot select a wheel index. Everything
+# else the package needs (numpy, pyyaml, rich, toml) is declared in
+# pyproject.toml and installed by 'pip install .' from the repository root.
+#
+# Version floors track the 'nn' extra in pyproject.toml.
+# For a CPU-only install, use requirements_cpu.txt instead.
+--extra-index-url https://download.pytorch.org/whl/cu132
+torch>=2.15,<2.16; python_version >= "3.11"
+torch>=2.5; python_version < "3.11"
+torchvision>=0.29; python_version >= "3.11"
+torchvision>=0.20; python_version < "3.11"
+torch_geometric>=2.8
