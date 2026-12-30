@@ -26,6 +26,8 @@
  * \brief Contains the implementation of the CoverageSystem class.
  */
 
+#include <algorithm>
+#include <cmath>
 #include <filesystem>
 #include <fstream>
 #include <iostream>
@@ -181,15 +183,19 @@ std::pair<MapType, MapType> CoverageSystem::GetRobotCommunicationMaps(
   std::pair<MapType, MapType> communication_maps = std::make_pair(
       MapType::Zero(map_size, map_size), MapType::Zero(map_size, map_size));
   PointVector robot_neighbors_pos = GetRelativePositonsNeighbors(id);
-  double center = map_size / 2. - params_.pResolution / 2.;
+  double center = map_size / 2. - 0.5;
   Point2 center_point(center, center);
   for (Point2 const &relative_pos : robot_neighbors_pos) {
     Point2 scaled_indices_val =
-        relative_pos * map_size /
-            (params_.pCommunicationRange * params_.pResolution * 2.) +
+        relative_pos * map_size / (params_.pCommunicationRange * 2.) +
         center_point;
-    int scaled_indices_x = std::round(scaled_indices_val[0]);
-    int scaled_indices_y = std::round(scaled_indices_val[1]);
+    // A neighbor just inside the communication range along one axis can round to
+    // map_size, one past the last cell. nearbyint rounds halves to even, like
+    // torch::round in the other implementations.
+    int scaled_indices_x =
+        std::clamp<int>(std::nearbyint(scaled_indices_val[0]), 0, map_size - 1);
+    int scaled_indices_y =
+        std::clamp<int>(std::nearbyint(scaled_indices_val[1]), 0, map_size - 1);
     Point2 normalized_relative_pos = relative_pos / params_.pCommunicationRange;
 
     communication_maps.first(scaled_indices_x, scaled_indices_y) +=

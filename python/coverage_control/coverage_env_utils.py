@@ -193,13 +193,15 @@ class CoverageEnvUtils:
             scaled_indices = torch.round(
                 neighbors_pos
                 * map_size
-                / (params.pCommunicationRange * params.pResolution * 2.0)
-                + (map_size / 2.0 - params.pResolution / 2.0)
+                / (params.pCommunicationRange * 2.0)
+                + (map_size / 2.0 - 0.5)
             )
             # comm_range_mask = relative_dist[r_idx] < params.pCommunicationRange
             # scaled_indices = scaled_relative_pos[r_idx][comm_range_mask]
             indices = torch.transpose(scaled_indices, 1, 0)
-            indices = indices.long()
+            # A neighbor just inside the communication range along one axis can
+            # round to map_size, one past the last cell.
+            indices = indices.long().clamp(0, map_size - 1)
             values = neighbors_pos / params.pCommunicationRange
             # values = values / params.pCommunicationRange
             # values = (values + params.pCommunicationRange) / (2. * params.pCommunicationRange)

@@ -270,19 +270,14 @@ namespace CoverageControlTorch {
 				float f_map_size = (float) map_size;
 
 				torch::Tensor comm_maps = torch::zeros({num_robots_, 2, map_size, map_size});
-				torch::Tensor robot_positions = ToTensor(GetRobotPositions());
-
-				torch::Tensor relative_pos = robot_positions.unsqueeze(0) - robot_positions.unsqueeze(1);
-				torch::Tensor scaled_relative_pos = torch::round(relative_pos * f_map_size/(comm_range_ * env_resolution_ * 2.) + (f_map_size/2. - env_resolution_/2.)).to(torch::kInt64);
-				torch::Tensor relative_dist = relative_pos.norm({2}, 2);
-				torch::Tensor diagonal_mask = torch::eye(relative_dist.size(0)).to(torch::kBool);
-				relative_dist.masked_fill_(diagonal_mask, comm_range_ + 1);
 
 				for (T_idx_t r_idx = 0; r_idx < num_robots_; ++r_idx) {
-					torch::Tensor comm_range_mask = relative_dist[r_idx] < (comm_range_ - 1e-5);
-					torch::Tensor scaled_indices = scaled_relative_pos.index({r_idx, comm_range_mask, Slice()});
-					torch::Tensor indices = scaled_indices.transpose(1, 0);
-					torch::Tensor values = relative_pos.index({r_idx, comm_range_mask, Slice()})/comm_range_;
+					torch::Tensor relative_pos = ToTensor(GetRelativePositonsNeighbors(r_idx));
+					torch::Tensor scaled_indices = torch::round(relative_pos * f_map_size/(comm_range_ * 2.) + (f_map_size/2. - 0.5)).to(torch::kInt64);
+					// A neighbor just inside the communication range along one axis can
+					// round to map_size, one past the last cell.
+					torch::Tensor indices = scaled_indices.transpose(1, 0).clamp(0, map_size - 1);
+					torch::Tensor values = relative_pos/comm_range_;
 					comm_maps[r_idx][0] = torch::sparse_coo_tensor(indices, values.index({Slice(), 0}), {map_size, map_size}, values.dtype()).to_dense();
 					comm_maps[r_idx][1] = torch::sparse_coo_tensor(indices, values.index({Slice(), 1}), {map_size, map_size}, values.dtype()).to_dense();
 				}
